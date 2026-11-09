@@ -583,7 +583,15 @@ Panel {
                     }
                     PccButton {
                       text: card.modelData.enabled ? root.words("Desactivar", "Disable") : root.words("Activar", "Enable")
+                      // Same width in both states so the action column stays aligned.
+                      width: Math.max(implicitWidth, toggleWidth.width + horizontalPadding * 2 + 2)
                       bordered: true
+                      TextMetrics {
+                        id: toggleWidth
+                        font.family: Style.font.menuFamily
+                        font.pixelSize: Style.font.caption
+                        text: root.words("Desactivar", "Disable")
+                      }
                       enabled: card.canToggle
                       onClicked: root.toggleEnabled(card.modelData)
                     }
