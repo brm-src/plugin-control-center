@@ -84,10 +84,10 @@ Panel {
     for (var id in installed) {
       if (seen++ >= _maxPlugins) break
       var m = installed[id]
-      if (!m || !m.id || m.id === "omarchy.bar") continue
+      if (!m || typeof m.id !== "string" || !m.id || m.id.length > 128 || m.id === "omarchy.bar") continue
       var kinds = Array.isArray(m.kinds) ? m.kinds.slice(0, 16).map(function(k) { return _trunc(k, 64) }) : []
       list.push({
-        id: _trunc(m.id, 128),
+        id: m.id,
         name: _trunc(m.name || m.id, _maxField),
         version: _trunc(m.version || "", 32),
         description: _trunc(m.description || "", _maxDesc),

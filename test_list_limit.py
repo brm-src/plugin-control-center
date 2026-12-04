@@ -25,3 +25,19 @@ with tempfile.TemporaryDirectory() as tmp:
     else:
         raise AssertionError('truncated JSON was accepted')
     print(f'PASS: oversized JSON capped at {len(result.stdout)} bytes and rejected')
+
+# Run the actual QML parser with a colliding 128-character ID prefix.
+parser = re.search(r'  function applyPluginList\(raw\) \{.*?\n  \}', panel, re.S)
+assert parser, 'applyPluginList not found'
+script = '''
+var plugins = [], statusMessage = "", _maxPlugins = 256, _maxField = 160, _maxDesc = 500;
+var root = { words: (es, en) => en };
+function _trunc(v, n) { var s = String(v == null ? "" : v); return s.length > n ? s.slice(0, n) : s }
+''' + parser.group(0) + '''
+var prefix = "a".repeat(128);
+applyPluginList(JSON.stringify([{id: prefix}, {id: prefix + "x"}]));
+if (plugins.length !== 1 || plugins[0].id !== prefix)
+  throw new Error("long ID was not rejected: " + JSON.stringify(plugins));
+console.log("PASS: long ID collision rejected; exact-length ID preserved");
+'''
+subprocess.run(['node', '-e', script], check=True)
