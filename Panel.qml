@@ -310,7 +310,8 @@ Panel {
 
   Process {
     id: listProcess
-    command: ["omarchy-shell", "shell", "listPlugins"]
+    // ponytail: cap registry output at 1 MiB (~4 KiB per plugin); raise if legitimate lists need more.
+    command: ["bash", "-o", "pipefail", "-c", "omarchy-shell shell listPlugins | head -c 1048576"]
     stdout: StdioCollector {
       waitForEnd: true
       onStreamFinished: root.applyPluginList(text)
