@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Panel {
@@ -299,7 +300,7 @@ Panel {
   }
 
   function kindColor(p) {
-    return Color.accent
+    return Commons.Color.accent
   }
 
   Component.onCompleted: {
@@ -379,11 +380,11 @@ Panel {
         Column {
           width: parent.width - panelActions.width - Style.spacing.sm
           spacing: 1
-          Text { text: "PLUGIN CONTROL CENTER"; color: Color.accent; font.family: Style.font.menuFamily; font.pixelSize: Style.font.caption; font.bold: true; font.letterSpacing: 1.5 }
+          Text { text: "PLUGIN CONTROL CENTER"; color: Commons.Color.accent; font.family: Style.font.menuFamily; font.pixelSize: Style.font.caption; font.bold: true; font.letterSpacing: 1.5 }
           Text {
             width: parent.width
             text: root.plugins.length + " " + root.words("plugins instalados", "plugins installed")
-            color: Util.alpha(Color.menu.text, 0.45)
+            color: Util.alpha(Commons.Color.menu.text, 0.45)
             font.family: Style.font.menuFamily
             font.pixelSize: Style.font.caption
             elide: Text.ElideRight
@@ -392,12 +393,12 @@ Panel {
         Row {
           id: panelActions
           spacing: Style.spacing.xs
-          Button { iconText: "↻"; foreground: Color.menu.text; tooltipText: root.words("Actualizar", "Refresh"); onClicked: root.refresh() }
-          Button { iconText: "×"; foreground: Color.menu.text; tooltipText: root.words("Cerrar", "Close"); onClicked: root.close() }
+          Button { iconText: "↻"; foreground: Commons.Color.menu.text; tooltipText: root.words("Actualizar", "Refresh"); onClicked: root.refresh() }
+          Button { iconText: "×"; foreground: Commons.Color.menu.text; tooltipText: root.words("Cerrar", "Close"); onClicked: root.close() }
         }
       }
 
-      Rectangle { width: parent.width; height: 1; color: Util.alpha(Color.accent, 0.45) }
+      Rectangle { width: parent.width; height: 1; color: Util.alpha(Commons.Color.accent, 0.45) }
 
       // Search + filters
       Row {
@@ -408,7 +409,7 @@ Panel {
           id: searchField
           width: parent.width - filterRow.width - Style.spacing.sm
           placeholderText: root.words("Buscar plugins…", "Search plugins…")
-          foreground: Color.menu.text
+          foreground: Commons.Color.menu.text
           onTextChanged: root.filterText = _trunc(text, 120)
         }
 
@@ -428,8 +429,8 @@ Panel {
               fontSize: Style.font.caption
               active: root.viewFilter === modelData[0]
               bordered: true
-              foreground: Color.menu.text
-              accent: Color.accent
+              foreground: Commons.Color.menu.text
+              accent: Commons.Color.accent
               onClicked: root.viewFilter = modelData[0]
             }
           }
@@ -441,7 +442,7 @@ Panel {
         width: parent.width
         text: root.statusMessage
         textFormat: Text.PlainText
-        color: Color.accent
+        color: Commons.Color.accent
         font.family: Style.font.menuFamily
         font.pixelSize: Style.font.bodySmall
         wrapMode: Text.Wrap
@@ -467,7 +468,7 @@ Panel {
             visible: root.filteredPlugins.length === 0
             width: parent.width
             text: root.words("Nada coincide con el filtro.", "Nothing matches the filter.")
-            color: Util.alpha(Color.menu.text, 0.55)
+            color: Util.alpha(Commons.Color.menu.text, 0.55)
             font.family: Style.font.menuFamily
             font.pixelSize: Style.font.bodySmall
             wrapMode: Text.Wrap
@@ -486,9 +487,9 @@ Panel {
               width: listColumn.width
               height: cardBody.implicitHeight + Style.space(18)
               radius: Style.cornerRadius
-              color: Util.alpha(Color.menu.text, 0.06)
+              color: Util.alpha(Commons.Color.menu.text, 0.06)
               border.width: 1
-              border.color: modelData.enabled ? Util.alpha(Color.accent, 0.5) : Util.alpha(Color.menu.text, 0.14)
+              border.color: modelData.enabled ? Util.alpha(Commons.Color.accent, 0.5) : Util.alpha(Commons.Color.menu.text, 0.14)
 
               Column {
                 id: cardBody
@@ -511,7 +512,7 @@ Panel {
                       Text {
                         text: card.modelData.name
                         textFormat: Text.PlainText
-                        color: Color.menu.text
+                        color: Commons.Color.menu.text
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.font.body
                         font.bold: true
@@ -522,7 +523,7 @@ Panel {
                       Text {
                         text: root.kindBadge(card.modelData)
                         textFormat: Text.PlainText
-                        color: Util.alpha(Color.accent, 0.85)
+                        color: Util.alpha(Commons.Color.accent, 0.85)
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.font.caption
                         font.bold: true
@@ -533,7 +534,7 @@ Panel {
                         visible: card.modelData.version !== ""
                         text: "v" + card.modelData.version
                         textFormat: Text.PlainText
-                        color: Util.alpha(Color.menu.text, 0.40)
+                        color: Util.alpha(Commons.Color.menu.text, 0.40)
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.font.caption
                       }
@@ -543,7 +544,7 @@ Panel {
                       width: parent.width
                       text: card.modelData.id + (card.modelData.firstParty ? root.words(" · integrado", " · built-in") : "")
                       textFormat: Text.PlainText
-                      color: Util.alpha(Color.menu.text, 0.42)
+                      color: Util.alpha(Commons.Color.menu.text, 0.42)
                       font.family: Style.font.menuFamily
                       font.pixelSize: Style.font.caption
                       elide: Text.ElideMiddle
@@ -558,8 +559,8 @@ Panel {
                       height: 26
                       fontSize: Style.font.caption
                       fontFamily: Style.font.menuFamily
-                      foreground: Color.menu.text
-                      accent: Color.accent
+                      foreground: Commons.Color.menu.text
+                      accent: Commons.Color.accent
                     }
 
                     PccButton {
@@ -572,8 +573,8 @@ Panel {
                     PccButton {
                       visible: root.expandedId === card.modelData.id
                       text: root.words("Guardar", "Save")
-                      background: Color.accent
-                      foreground: Color.background
+                      background: Commons.Color.accent
+                      foreground: Commons.Color.background
                       onClicked: root.saveSettings(card.modelData)
                     }
                     PccButton {
@@ -612,7 +613,7 @@ Panel {
                   width: parent.width
                   spacing: Style.space(5)
 
-                  Rectangle { width: parent.width; height: 1; color: Util.alpha(Color.menu.text, 0.12) }
+                  Rectangle { width: parent.width; height: 1; color: Util.alpha(Commons.Color.menu.text, 0.12) }
 
                   Text {
                     width: parent.width
@@ -620,7 +621,7 @@ Panel {
                       ? card.modelData.description
                       : root.words("Este plugin no declara una descripción.", "This plugin has no declared description.")
                     textFormat: Text.PlainText
-                    color: Util.alpha(Color.menu.text, 0.72)
+                    color: Util.alpha(Commons.Color.menu.text, 0.72)
                     font.family: Style.font.menuFamily
                     font.pixelSize: Style.font.bodySmall
                     wrapMode: Text.Wrap
@@ -631,7 +632,7 @@ Panel {
                     text: card.modelData.author !== "" ? "" + card.modelData.author : ""
                     textFormat: Text.PlainText
                     visible: text !== ""
-                    color: Util.alpha(Color.menu.text, 0.40)
+                    color: Util.alpha(Commons.Color.menu.text, 0.40)
                     font.family: Style.font.menuFamily
                     font.pixelSize: Style.font.caption
                     elide: Text.ElideRight
@@ -644,7 +645,7 @@ Panel {
                   width: parent.width
                   spacing: Style.space(6)
 
-                  Rectangle { width: parent.width; height: 1; color: Util.alpha(Color.menu.text, 0.12) }
+                  Rectangle { width: parent.width; height: 1; color: Util.alpha(Commons.Color.menu.text, 0.12) }
 
                   Repeater {
                     model: card.expanded ? root.schemaFields(card.modelData) : []
@@ -658,7 +659,7 @@ Panel {
                         width: parent.width * 0.45
                         text: modelData.label
                         textFormat: Text.PlainText
-                        color: Util.alpha(Color.menu.text, 0.70)
+                        color: Util.alpha(Commons.Color.menu.text, 0.70)
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.font.caption
                         elide: Text.ElideRight
@@ -672,7 +673,7 @@ Panel {
                         height: 26
                         verticalPadding: 2
                         horizontalPadding: 6
-                        foreground: Color.menu.text
+                        foreground: Commons.Color.menu.text
                         font.pixelSize: Style.font.caption
                         text: root.draftSettings[field.key] !== undefined ? root.draftSettings[field.key] : ""
                         onTextEdited: root.draftSettings[field.key] = _trunc(text, 512)
@@ -689,7 +690,7 @@ Panel {
                     width: parent.width
                     text: root.words("Los valores van en formato JSON: texto entre comillas, true/false sin comillas.",
                                      "Values use JSON format: quoted strings, unquoted true/false.")
-                    color: Util.alpha(Color.menu.text, 0.38)
+                    color: Util.alpha(Commons.Color.menu.text, 0.38)
                     font.family: Style.font.menuFamily
                     font.pixelSize: Style.font.caption
                     wrapMode: Text.Wrap
@@ -706,7 +707,7 @@ Panel {
       Text {
         width: parent.width
         text: "PLUGIN CONTROL CENTER 1.0"
-        color: Util.alpha(Color.menu.text, 0.28)
+        color: Util.alpha(Commons.Color.menu.text, 0.28)
         font.family: Style.font.menuFamily
         font.pixelSize: Style.font.caption
         font.letterSpacing: 1.0
@@ -717,9 +718,9 @@ Panel {
       id: confirmDialog
       anchors.fill: parent
       z: 20
-      background: Color.menu.background
-      foreground: Color.menu.text
-      selectedText: Color.accent
+      background: Commons.Color.menu.background
+      foreground: Commons.Color.menu.text
+      selectedText: Commons.Color.accent
       cancelText: root.words("Cancelar", "Cancel")
       confirmText: root.words("Desinstalar", "Uninstall")
       onCanceled: { opened = false; root.pendingRemoveId = "" }

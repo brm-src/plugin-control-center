@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 BarWidget {
@@ -68,7 +69,7 @@ BarWidget {
     tooltipText: root.words("Plugin Control Center", "Plugin Control Center")
     active: root.opened
     useActiveColor: true
-    activeColor: Color.accent
+    activeColor: Commons.Color.accent
 
     onPressed: function(b) { root.togglePanel() }
   }
