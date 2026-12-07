@@ -19,13 +19,15 @@ BarWidget {
     if ("bar" in target) target.bar = root.bar
     if ("settings" in target) target.settings = root.settings
     if ("pluginRegistry" in target) target.pluginRegistry = registry
-    if ("refresh" in target) Qt.callLater(target.refresh)
     if ("anchorItem" in target) target.anchorItem = button
     if ("hostWidget" in target) target.hostWidget = root
   }
 
   function togglePanel() {
-    if (panelLoader.item && panelLoader.item.toggle) panelLoader.item.toggle()
+    if (panelLoader.item && panelLoader.item.toggle) {
+      if (!panelLoader.item.opened) panelLoader.item.refresh()
+      panelLoader.item.toggle()
+    }
   }
 
   function open() {

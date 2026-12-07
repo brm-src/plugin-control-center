@@ -303,11 +303,7 @@ Panel {
     return Commons.Color.accent
   }
 
-  Component.onCompleted: {
-    // The shell assigns pluginRegistry right after load; give it a tick.
-    Qt.callLater(refresh)
-  }
-  onRegistryChanged: refresh()
+  // ponytail: refresh only on user action; listPlugins still serializes the full list in the shell.
 
   Process {
     id: listProcess
